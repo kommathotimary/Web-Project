@@ -1,0 +1,70 @@
+
+from deep_translator import GoogleTranslator
+from gtts import gTTS
+from playsound import playsound
+
+# Available languages
+languages = {
+    "1": ("Telugu", "te"),
+    "2": ("Hindi", "hi"),
+    "3": ("Tamil", "ta"),
+    "4": ("Kannada", "kn"),
+    "5": ("Malayalam", "ml"),
+    "6": ("French", "fr"),
+    "7": ("German", "de"),
+    "8": ("Spanish", "es"),
+    "9": ("Japanese", "ja"),
+    "10": ("Chinese", "zh-CN"),
+    "11": ("Arabic", "ar"),
+    "12": ("English", "en")
+}
+
+print("================================")
+print("   MULTI LANGUAGE TRANSLATOR")
+print("================================")
+
+# Enter text
+text = input("Enter your text: ")
+
+print("\nChoose your target language:")
+
+for key, value in languages.items():
+    print(key + ".", value[0])
+
+choice = input("\nEnter language number: ")
+
+if choice in languages:
+
+    language_name, language_code = languages[choice]
+
+    try:
+        # Translate text
+        translated_text = GoogleTranslator(
+            source="auto",
+            target=language_code
+        ).translate(text)
+
+        print("\nTranslated Language:", language_name)
+        print("Translated Text:", translated_text)
+
+        # Generate voice
+        speech = gTTS(
+            text=translated_text,
+            lang=language_code,
+            slow=False
+        )
+
+        # Save audio
+        filename = "translated_voice.mp3"
+        speech.save(filename)
+
+        print("\nVoice generated successfully!")
+
+        # Play audio
+        playsound(filename)
+
+    except Exception as e:
+        print("Error:", e)
+
+else:
+    print("Invalid language selection!")
